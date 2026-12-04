@@ -1,6 +1,6 @@
 schema: clf-lab-doe/v1
 family: tier1-classifiers-steward
-generation: 26
+generation: 27
 data_sha: null
 design: fractional-factorial
 design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
@@ -123,39 +123,63 @@ factors:
 cells:
 - model: linear-svm
   model_level:
-    C: 2.0
+    C: 32.0
   features: tfidf-char
   features_level:
     ngram_max: 7
-  layer: augmented
-  id: g26-linear-svm-tfidf-char-augmented-d984e9
+  layer: raw
+  id: g27-linear-svm-tfidf-char-raw-b65f7a
+- model: linear-svm
+  model_level:
+    C: 0.02
+  features: tfidf-char
+  features_level:
+    ngram_max: 7
+  layer: dedup
+  id: g27-linear-svm-tfidf-char-dedup-35fdcb
 - model: linear-svm
   model_level:
     C: 8.0
   features: tfidf-char
   features_level:
     ngram_max: 7
-  layer: raw
-  id: g26-linear-svm-tfidf-char-raw-7e7e07
+  layer: dedup
+  id: g27-linear-svm-tfidf-char-dedup-f15fee
 - model: linear-svm
   model_level:
     C: 0.1
   features: tfidf-char
   features_level:
     ngram_max: 7
-  layer: dedup
-  id: g26-linear-svm-tfidf-char-dedup-b5dad2
+  layer: augmented
+  id: g27-linear-svm-tfidf-char-augmented-ebf46a
 - model: linear-svm
   model_level:
-    C: 2.0
+    C: 8.0
   features: tfidf-char
   features_level:
     ngram_max: 7
+  layer: augmented
+  id: g27-linear-svm-tfidf-char-augmented-859c87
+- model: linear-svm
+  model_level:
+    C: 0.1
+  features: tfidf-word
+  features_level:
+    ngram_max: 2
   layer: dedup
-  id: g26-linear-svm-tfidf-char-dedup-ce1731
+  id: g27-linear-svm-tfidf-word-dedup-d06a9a
+- model: linear-svm
+  model_level:
+    C: 0.1
+  features: hashing
+  features_level:
+    log2_features: 16
+  layer: dedup
+  id: g27-linear-svm-hashing-dedup-a2a0de
 parent_top:
-- g25-linear-svm-tfidf-char-dedup-bfd7a2
-- g25-linear-svm-tfidf-char-raw-3903e8
-- g25-linear-svm-tfidf-char-dedup-eb5a2b
+- g26-linear-svm-tfidf-char-dedup-ce1731
+- g26-linear-svm-tfidf-char-raw-7e7e07
+- g26-linear-svm-tfidf-char-dedup-b5dad2
 minted_levels: []
-generated_ts: '2026-12-03T07:21:05Z'
+generated_ts: '2026-12-04T07:56:40Z'
