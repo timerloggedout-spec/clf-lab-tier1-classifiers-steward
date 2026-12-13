@@ -1,6 +1,6 @@
 schema: clf-lab-doe/v1
 family: tier1-classifiers-steward
-generation: 41
+generation: 42
 data_sha: null
 design: fractional-factorial
 design_note: '1/3 fraction: (feature_idx + layer_idx) mod 3 = model_idx mod 3'
@@ -128,75 +128,83 @@ cells:
   features: tfidf-char
   features_level:
     ngram_max: 4
-  layer: dedup
-  id: g41-linear-svm-tfidf-char-dedup-f785de
-- model: linear-svm
-  model_level:
-    C: 0.02
-  features: tfidf-char
-  features_level:
-    ngram_max: 5
-  layer: dedup
-  id: g41-linear-svm-tfidf-char-dedup-989c10
-- model: linear-svm
-  model_level:
-    C: 0.02
-  features: tfidf-word
-  features_level:
-    ngram_max: 2
-  layer: raw
-  id: g41-linear-svm-tfidf-word-raw-a50803
-- model: linear-svm
-  model_level:
-    C: 0.02
-  features: tfidf-char
-  features_level:
-    ngram_max: 4
   layer: augmented
-  id: g41-linear-svm-tfidf-char-augmented-1d2086
+  id: g42-linear-svm-tfidf-char-augmented-fc1d68
 - model: linear-svm
   model_level:
-    C: 0.02
-  features: tfidf-word
+    C: 0.004
+  features: hashing
   features_level:
-    ngram_max: 2
-  layer: augmented
-  id: g41-linear-svm-tfidf-word-augmented-c13287
+    log2_features: 16
+  layer: dedup
+  id: g42-linear-svm-hashing-dedup-e8c77b
 - model: linear-svm
   model_level:
-    C: 0.02
+    C: 0.004
   features: tfidf-char
   features_level:
     ngram_max: 4
   layer: raw
-  id: g41-linear-svm-tfidf-char-raw-4b52d4
+  id: g42-linear-svm-tfidf-char-raw-0af362
 - model: linear-svm
   model_level:
     C: 0.02
   features: tfidf-word
   features_level:
     ngram_max: 1
+  layer: raw
+  id: g42-linear-svm-tfidf-word-raw-fdfdb7
+- model: linear-svm
+  model_level:
+    C: 0.004
+  features: tfidf-char
+  features_level:
+    ngram_max: 5
   layer: dedup
-  id: g41-linear-svm-tfidf-word-dedup-10e135
+  id: g42-linear-svm-tfidf-char-dedup-72e738
+- model: linear-svm
+  model_level:
+    C: 0.02
+  features: tfidf-char
+  features_level:
+    ngram_max: 6
+  layer: dedup
+  id: g42-linear-svm-tfidf-char-dedup-d7977f
 - model: linear-svm
   model_level:
     C: 0.02
   features: tfidf-word
   features_level:
-    ngram_max: 3
-  layer: dedup
-  id: g41-linear-svm-tfidf-word-dedup-b52017
+    ngram_max: 1
+  layer: augmented
+  id: g42-linear-svm-tfidf-word-augmented-d06b39
+- model: linear-svm
+  model_level:
+    C: 0.02
+  features: tfidf-char
+  features_level:
+    ngram_max: 5
+  layer: raw
+  id: g42-linear-svm-tfidf-char-raw-0be80d
 - model: linear-svm
   model_level:
     C: 0.004
   features: tfidf-word
   features_level:
-    ngram_max: 2
+    ngram_max: 1
   layer: dedup
-  id: g41-linear-svm-tfidf-word-dedup-92bff3
+  id: g42-linear-svm-tfidf-word-dedup-22735a
+- model: linear-svm
+  model_level:
+    C: 0.02
+  features: tfidf-char
+  features_level:
+    ngram_max: 5
+  layer: augmented
+  id: g42-linear-svm-tfidf-char-augmented-2706fa
 parent_top:
-- g40-linear-svm-tfidf-char-dedup-e0cd83
-- g40-linear-svm-tfidf-word-dedup-7d9da9
-- g40-linear-svm-tfidf-char-dedup-6c63ea
+- g41-linear-svm-tfidf-word-dedup-10e135
+- g41-linear-svm-tfidf-char-dedup-989c10
+- g41-linear-svm-tfidf-char-dedup-f785de
 minted_levels: []
-generated_ts: '2026-12-13T04:27:14Z'
+generated_ts: '2026-12-13T21:36:38Z'
